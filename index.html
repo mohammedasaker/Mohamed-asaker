@@ -1,0 +1,144 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Measuring Devices | by Mohamed Asaker</title>
+<meta name="claude:search" content="An interactive Arabic and English physics lesson on the galvanometer, ammeter, voltmeter and ohmmeter. Sliders move animated meter needles and a short quiz checks understanding.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f6ff;--card:#fff;--ink:#101b3d;--mut:#59638a;--red:#e8384f;--blue:#2f6bff;--gold:#ffb020;--teal:#0f9f91;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1430;--card:#172150;--ink:#eef1ff;--mut:#aab3dd;--teal:#35d6c4;color-scheme:dark}}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{font-family:Cairo,system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:6px;padding:8px 12px;background:var(--bg);overflow-x:auto;align-items:center}
+nav a,button{font:600 14px Cairo,sans-serif;color:var(--ink);background:var(--card);border:2px solid transparent;border-radius:99px;padding:5px 13px;text-decoration:none;cursor:pointer;white-space:nowrap;transition:.25s}
+nav a:hover,button:hover{border-color:var(--blue);transform:translateY(-2px)}
+#lang{background:var(--ink);color:var(--bg);margin-inline-start:auto}
+.brand{display:flex;justify-content:center;align-items:center;gap:10px;font-weight:900;direction:ltr}
+.brand svg{width:44px;height:44px}
+#top{padding:14px;transition:.5s}#top.off{opacity:0;transform:translateY(-30px);pointer-events:none}
+header,section,footer{max-width:720px;margin:auto;padding:28px 16px}
+header{text-align:center}h1{font-size:clamp(34px,10vw,64px);font-weight:900;line-height:1.25;background:linear-gradient(90deg,var(--red),var(--gold),var(--teal),var(--blue),var(--red));background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:flow 7s linear infinite}
+@keyframes flow{to{background-position:300%}}
+section{animation:in .6s}@keyframes in{from{opacity:0;transform:translateY(40px) scale(.96)}}[hidden]{display:none!important}header{--c:var(--blue)}
+#intro{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;background:radial-gradient(circle,#1c2a63,#070b1f);color:#fff;direction:ltr;text-align:center;cursor:pointer;transition:opacity .7s,transform .7s}#intro.bye{opacity:0;transform:scale(1.15);pointer-events:none}#intro svg{width:130px;height:130px;animation:pop 1s cubic-bezier(.3,1.7,.5,1) both;filter:drop-shadow(0 0 24px #ffb020)}#intro h2{border:0;margin:0;color:#fff;animation:in .8s .6s both}#intro p{min-height:2em;color:#ffb020;font-weight:600;font-size:18px}#intro p::after{content:'|';animation:blink .7s steps(1) infinite}@keyframes pop{from{opacity:0;transform:scale(0) rotate(-180deg)}}@keyframes blink{50%{opacity:0}}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}.cards a{display:block;background:var(--card);color:var(--ink);border:3px solid var(--k);border-radius:24px;padding:14px;font-weight:900;text-decoration:none;transition:.3s}.cards a:hover,.cards a:active{transform:translateY(-6px) scale(1.03);box-shadow:0 10px 26px color-mix(in srgb,var(--k) 55%,transparent)}.cards svg{display:block;width:100%;height:90px;color:var(--k);fill:none;stroke:currentColor;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}.cards text{fill:currentColor;stroke:none;font:900 22px Cairo,sans-serif;text-anchor:middle}.cards a:last-child{grid-column:1/-1}
+h2{font-size:30px;font-weight:900;color:var(--c);border-bottom:5px solid var(--c);display:inline-block;margin-bottom:12px}
+.box{background:var(--card);border-radius:20px;padding:16px;margin-top:14px;border-inline-start:6px solid var(--c)}
+ul{padding-inline-start:20px}
+.f{direction:ltr;text-align:center;font-weight:600;font-size:18px;padding:8px;margin-top:8px;border-radius:10px;background:color-mix(in srgb,var(--c) 14%,transparent);overflow-x:auto}
+svg.m{width:100%;max-width:340px;display:block;margin:auto;direction:ltr}
+.n{transform-origin:150px 150px;transition:transform .5s cubic-bezier(.3,1.7,.5,1)}
+input{width:100%;accent-color:var(--c);direction:ltr}output{display:block;text-align:center;font-weight:900;direction:ltr}
+.wire{stroke:var(--c);stroke-width:5;fill:none;stroke-dasharray:10 9;animation:run 1s linear infinite}
+@keyframes run{to{stroke-dashoffset:-19}}
+.p{cursor:pointer;color:var(--blue);fill:currentColor;fill-opacity:.2;stroke:currentColor;stroke-width:4;transition:.3s}.p.sel{color:#f02da0;fill-opacity:.55;filter:drop-shadow(0 0 6px #f02da0)}.dia p{font-weight:600;text-align:center}
+.f{display:block;width:100%;border-radius:10px;white-space:normal;background:color-mix(in srgb,var(--c) 14%,transparent)}.f::after{content:' ⓘ'}.f[aria-expanded=true]{border-color:var(--c)}.vars{padding:8px 12px}
+.q button{display:block;width:100%;margin-top:8px;border-color:var(--mut)}
+.q .ok{background:#12875a;color:#fff}.q .no{background:#c62840;color:#fff}
+footer{text-align:center;color:var(--mut)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}section{opacity:1;transform:none}}
+</style></head><body>
+<nav id="nav"></nav><div id="top" class="brand"></div><main id="app"></main>
+<script>
+let L=1;try{L=localStorage.lang=='en'?0:1}catch(e){}
+const $=s=>document.querySelector(s),t=(e,a)=>L?a:e;
+const logo=`<svg viewBox="0 0 48 48"><rect width="48" height="48" rx="14" fill="#101b3d" stroke="#ffb020" stroke-width="2"/><path d="M8 36V17l8 11 8-11 8 19M24 36l8-23 8 23" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/><circle cx="32" cy="12" r="3.5" fill="#e8384f"/></svg>`;
+const XY=(r,d)=>[150+r*Math.sin(d*Math.PI/180),150-r*Math.cos(d*Math.PI/180)].map(n=>n.toFixed(1));
+const meter=(id,u,a=['0','25','50','75','100'])=>`<svg class="m" viewBox="0 0 300 180"><path d="M${XY(100,-60)}A100 100 0 0 1 ${XY(100,60)}" fill="none" stroke="var(--c)" stroke-width="4"/>${Array.from({length:21},(_,i)=>`<path d="M${XY(100,-60+i*6)}L${XY(i%5?107:113,-60+i*6)}" stroke="var(--ink)" stroke-width="${i%5?1:2.5}"/>`).join('')}${a.map((v,i)=>{const [x,y]=XY(128,-60+i*30);return`<text class="l" x="${x}" y="${y}" text-anchor="middle" dominant-baseline="middle" fill="var(--ink)" font-size="13" font-weight="600">${v}</text>`}).join('')}<g class="n" id="${id}"><path d="M147 150L150 46L153 150Z" fill="#e8384f"/></g><circle cx="150" cy="150" r="11" fill="#ffb020"/><text x="150" y="178" text-anchor="middle" fill="var(--c)" font-size="18" font-weight="900">${u}</text></svg>`;
+const box=(h,items)=>`<div class="box"><h3>${h}</h3><ul>${items.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+const f=(...a)=>a.map(x=>`<button class="f" aria-expanded="false">${x}</button><div class="vars" hidden></div>`).join('');
+const V={'Sensitivity':['sensitivity: deflection per unit current','الحساسية: الانحراف لكل وحدة تيار'],'Ig(max)':['maximum current of the galvanometer','أقصى تيار يتحمله الجلفانومتر'],'N(divisions)':['number of scale divisions','عدد أقسام التدريج'],'I(per division)':['current for one division','تيار القسم الواحد'],'θ':['pointer deflection angle','زاوية انحراف المؤشر'],'Rs':['shunt resistance (parallel)','مقاومة مجزئ التيار (توازي)'],'Rg':['galvanometer resistance','مقاومة ملف الجلفانومتر'],'Rm':['multiplier resistance (series)','مقاومة مضاعف الجهد (توالي)'],'RD':['total resistance of the ohmmeter','المقاومة الكلية لجهاز الأوميتر'],'Rx':['unknown resistance','المقاومة المجهولة'],'Ig':['galvanometer current','تيار الجلفانومتر'],'Vg':['voltage across the galvanometer','فرق الجهد على الجلفانومتر'],'V':['total voltage measured','فرق الجهد الكلي المقاس'],'I':['total current','التيار الكلي']};
+const vars=x=>Object.keys(V).filter(k=>x.includes(k)&&(x=x.split(k).join(' '),1)).map(k=>`<p><bdi dir="ltr"><b>${k}</b></bdi> : ${t(...V[k])}</p>`).join('');
+const sim=(h,id,min,max,v,extra)=>`<div class="box"><h3>🎛️ ${h}</h3>${extra}<input type="range" id="${id}" min="${min}" max="${max}" value="${v}" aria-label="${h}"><output id="${id}o"></output></div>`;
+const sec=(id,c,h,body)=>`<section id="${id}" style="--c:var(--${c})"><h2>${h}</h2>${body}</section>`;
+function draw(){
+document.documentElement.lang=t('en','ar');document.documentElement.dir=t('ltr','rtl');
+const names=[['home','Home','الرئيسية'],['g','Galvanometer','الجلفانومتر'],['a','Ammeter','الأميتر'],['v','Voltmeter','الفولتميتر'],['o','Ohmmeter','الأوميتر'],['quiz','Quiz','اختبر نفسك']];
+$('#nav').innerHTML=names.map(n=>`<a href="#${n[0]}">${t(n[1],n[2])}</a>`).join('')+`<button id="lang">${t('عربي','English')}</button>`;
+$('#top').innerHTML=logo+'<span>by Mohamed Asaker</span>';
+const R=(x,y,w,h)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8"/>`,
+P=d=>`<path d="${d}" fill="none" stroke-width="7"/>`,
+C=(x,y)=>`<circle cx="${x}" cy="${y}" r="24"/>`,
+T=(x,y,v)=>`<text x="${x}" y="${y}" text-anchor="middle" stroke="none" fill="var(--ink)" fill-opacity="1" font-weight="600">${v}</text>`;
+const dia=parts=>`<div class="box dia"><h3>👆 ${t('Tap any part','دوس على أي جزء')}</h3><svg class="m" viewBox="0 0 300 200">${parts.map(a=>`<g class="p" tabindex="0" role="button" aria-label="${t(a[1],a[2])}" data-d="${t(a[1],a[2])}: ${t(a[3],a[4])}">${a[0]}</g>`).join('')}</svg><p aria-live="polite"></p></div>`;
+const G=(x,y)=>[C(x,y)+T(x,y+6,'G'),'Galvanometer','الجلفانومتر','reads the small current Ig.','بيقرا التيار الصغير Ig.'];
+const dg=dia([
+[P('M30 65Q150 -15 270 65')+T(150,16,'−   0   +'),'Scale','التدريج','shows the reading; zero is in the middle here.','بيوضح القراءة، والصفر هنا في المنتصف.'],
+[R(30,75,55,90)+T(57,127,'N'),'North pole','القطب الشمالي','its concave face helps make a radial field.','وشه المقعر بيساعد يعمل مجال نصف قطري.'],
+[R(215,75,55,90)+T(242,127,'S'),'South pole','القطب الجنوبي','completes the radial field with the north pole.','بيكمل المجال النصف قطري مع الشمالي.'],
+[R(105,85,90,65)+T(150,123,t('Coil','الملف')),'Moving coil','الملف المتحرك','rotates when current passes through it.','بيلف لما يمر فيه تيار.'],
+[P('M150 85L150 30'),'Pointer','المؤشر','turns with the coil.','بيتحرك مع الملف.'],
+[P('M150 150l-18 7 36 8-36 8 36 8-18 6'),'Spring','الزنبرك','carries current, makes the opposing torque and returns the pointer.','يوصل التيار ويعمل عزم معاكس ويرجع المؤشر.'],
+[C(150,190).replace('24','9'),'Agate bearing','حامل العقيق','reduces friction.','بيقلل الاحتكاك.']]);
+const da=dia([
+[P('M10 60H290M70 60V150H230V60'),'Wires','الأسلاك','the current I splits into Ig and Is.','التيار I بيتقسم لـ Ig و Is.'],
+G(150,60),
+[R(110,130,80,40)+T(150,156,'Rs'),'Shunt Rs','مجزئ التيار Rs','small parallel resistor carrying I − Ig.','مقاومة صغيرة على التوازي بيمر فيها I − Ig.']]);
+const dv=dia([
+[P('M10 100H290'),'Wires','الأسلاك','the same current Ig passes through G and Rm.','نفس التيار Ig بيمر في G و Rm.'],
+G(90,100),
+[R(170,78,85,44)+T(212,106,'Rm'),'Multiplier Rm','مضاعف الجهد Rm','large series resistor that takes V − Vg.','مقاومة كبيرة على التوالي بتاخد V − Vg.']]);
+const dо=dia([
+[P('M40 40H260V160H40Z'),'Wires','الأسلاك','one series circuit.','دايرة توالي واحدة.'],
+G(90,40),
+[R(175,18,55,44)+T(202,46,'VB'),'Battery VB','البطارية VB','drives the current.','بتمرر التيار.'],
+[R(232,75,56,50)+T(260,106,'Rst'),'Standard resistor','المقاومة العيارية','keeps the current within Ig.','بتمنع التيار يزيد عن Ig.'],
+[R(12,75,56,50)+T(40,106,'Rh'),'Rheostat','الريوستات','adjusts the zero of the scale.','بيظبط صفر التدريج.'],
+[R(110,138,80,44)+T(150,166,'Rx'),'Unknown Rx','المقاومة المجهولة Rx','the resistance being measured.','المقاومة اللي بنقيسها.']]);
+const icons=[
+['g','blue','<path d="M15 62Q60 8 105 62M60 68L80 28"/><circle cx="60" cy="68" r="6"/><text x="60" y="90">G</text>'],
+['a','red','<path d="M5 30H38M82 30H115M22 30V72H42M78 72H98V30"/><circle cx="60" cy="30" r="22"/><rect x="42" y="62" width="36" height="20"/><text x="60" y="38">A</text>'],
+['v','teal','<path d="M5 45H16M60 45H74M108 45H115"/><circle cx="38" cy="45" r="22"/><rect x="74" y="34" width="34" height="22"/><text x="38" y="53">V</text>'],
+['o','gold','<path d="M38 24H15V72H42M82 24H105V72H78M38 10V38M50 17V31M50 24H82"/><circle cx="60" cy="68" r="20"/><text x="60" y="76">Ω</text>'],
+['quiz','blue','<circle cx="60" cy="45" r="36"/><text x="60" y="53">?</text>']];
+const cards=`<div class="cards">${icons.map(([id,c,d])=>`<a href="#${id}" style="--k:var(--${c})"><svg viewBox="0 0 120 94" aria-hidden="true">${d}</svg>${names.find(n=>n[0]==id)[L?2:1]}</a>`).join('')}</div>`;
+$('#app').innerHTML=`<header><h1>${t('Measuring Devices','أجهزة القياس الكهربية')}</h1><p>${t('One galvanometer, three devices. Move the sliders and watch.','جلفانومتر واحد بيتحول لـ3 أجهزة. حرّك المؤشرات وشوف بنفسك.')}</p>${meter('hero','G',['−30','−15','0','+15','+30'])}${cards}</header>`
++sec('g','blue',t('1. Galvanometer','1. الجلفانومتر'),
+box(t('The idea','فكرة عمله'),[t('Detects and measures very weak DC, down to about 10⁻¹⁰ A.','يكشف ويقيس تيار مستمر ضعيف جدًا، لحد حوالي 10⁻¹⁰ أمبير.'),t('The pointer stops when magnetic torque equals the spring’s torsion torque.','المؤشر بيقف لما عزم الازدواج المغناطيسي يساوي عزم اللي في الزنبرك.'),t('Zero in the middle shows size and direction; zero at the side shows size only.','صفر في المنتصف: مقدار واتجاه. صفر على الجنب: مقدار بس.')])
++box(t('Parts and their jobs','الأجزاء ووظيفتها'),[t('Concave magnet poles: uniform radial field, so torque stays maximum at any coil position.','قطبين مقعرين: مجال نصف قطري منتظم، فالعزم يفضل أقصى قيمة في أي وضع.'),t('Spiral springs: carry current to the coil, resist rotation, and return the pointer to zero.','الزنبركين: يوصلوا التيار للملف، ويعملوا عزم معاكس، ويرجعوا المؤشر للصفر.'),t('Agate bearings: reduce friction.','حوامل العقيق: تقلل الاحتكاك.')])
++dg+sim(t('Change the current','غيّر التيار'),'sg',-30,30,10,meter('mg','µA',['−30','−15','0','+15','+30']))
++f('Sensitivity = θ / I','Ig(max) = N(divisions) × I(per division)')
++box(t('With AC','لو دخله تيار متردد'),[t('Low frequency: the pointer swings around zero.','تردد منخفض: المؤشر يتذبذب حوالين الصفر.'),t('High frequency: it appears to rest at zero.','تردد عالي: يبان ثابت عند الصفر.')]))
++sec('a','red',t('2. Ammeter','2. الأميتر'),
+box(t('How to build it','بنعمله إزاي؟'),[t('Connect a small shunt Rs in parallel with G to measure larger currents. Most current bypasses the coil.','نوصل مقاومة صغيرة Rs (مجزئ التيار) على التوازي مع G عشان نقيس تيار أكبر. أغلب التيار يعدي فيها.')])+da
++f('Rs = Ig·Rg / (I − Ig)','Ig / I = Rs / (Rs + Rg)','I = Ig + Ig·Rg × (1/Rs)')
++sim(t('Change Rs (Ig = 1 mA, Rg = 90 Ω)','غيّر Rs ‏(Ig = 1mA ، Rg = 90Ω)'),'sa',1,90,10,meter('ma','mA'))
++box(t('Remember','خد بالك'),[t('Larger Rs: higher sensitivity, smaller range.','كل ما Rs تكبر: الحساسية تزيد والمدى يقل.'),t('Graph of I against 1/Rs: slope = Vg, intercept = Ig, Rg = slope ÷ intercept.','رسمة I مع 1/Rs: الميل = Vg، والجزء المقطوع = Ig، و Rg = الميل ÷ المقطوع.')]))
++sec('v','teal',t('3. Voltmeter','3. الفولتميتر'),
+box(t('How to build it','بنعمله إزاي؟'),[t('Connect a large multiplier Rm in series with G to measure potential difference.','نوصل مقاومة كبيرة Rm (مضاعف الجهد) على التوالي مع G عشان نقيس فرق الجهد.')])+dv
++f('Rm = (V − Vg) / Ig = V/Ig − Rg','Vg / V = Rg / (Rg + Rm)','V = Vg + Ig·Rm')
++sim(t('Change Rm (Ig = 1 mA, Rg = 100 Ω)','غيّر Rm ‏(Ig = 1mA ، Rg = 100Ω)'),'sv',900,9900,4900,meter('mv','V'))
++box(t('Remember','خد بالك'),[t('Larger Rm: larger range, lower sensitivity.','كل ما Rm تكبر: المدى يزيد والحساسية تقل.'),t('Graph of V against Rm: slope = Ig, intercept = Vg, Rg = intercept ÷ slope.','رسمة V مع Rm: الميل = Ig، والمقطوع = Vg، و Rg = المقطوع ÷ الميل.')]))
++sec('o','gold',t('4. Ohmmeter','4. الأوميتر'),
+box(t('Parts','المكونات'),[t('G reads the current; a battery VB drives it.','G بيقرا التيار، والبطارية VB بتمرره.'),t('A standard resistor keeps current within Ig; the rheostat sets the zero.','المقاومة العيارية تمنع التيار يزيد عن Ig، والريوستات يظبط صفر التدريج.'),t('RD (total device resistance) and VB stay constant.','RD (مقاومة الجهاز الكلية) و VB ثابتين.')])
++dо+f('I / Ig = RD / (RD + Rx)','Rx = (Ig/I − 1) × RD')
++sim(t('Change Rx (RD = 1000 Ω)','غيّر Rx ‏(RD = 1000Ω)'),'so',0,9000,1000,meter('mo','Ω',['∞','3000','1000','333','0']))
++box(t('Reverse scale','التدريج معكوس'),[t('Rx = 0 gives full deflection; very large Rx leaves the pointer near zero current. Divisions are uneven.','Rx = 0 يدي أقصى انحراف، ولو Rx كبيرة جدًا المؤشر يقرب من صفر التيار. والتدريج غير منتظم.')]))
++sec('quiz','blue',t('Test yourself','اختبر نفسك'),[
+[t('To make an ammeter, connect the resistor in…','عشان نعمل أميتر نوصل المقاومة على…'),t('Parallel','التوازي'),t('Series','التوالي'),0],
+[t('A larger multiplier makes the voltmeter’s sensitivity…','لما مضاعف الجهد يكبر، حساسية الفولتميتر…'),t('Increase','تزيد'),t('Decrease','تقل'),1],
+[t('In an ohmmeter, I = Ig/4. Rx equals…','في الأوميتر، I = Ig/4 . يبقى Rx تساوي…'),'3 RD','4 RD',0]
+].map(q=>`<div class="box q" data-k="${q[3]}"><b>${q[0]}</b><button>${q[1]}</button><button>${q[2]}</button></div>`).join(''))
++`<footer><p>${t('Based on notes by Eng. Mazen Ahmed','الشرح مبني على ملزمة م. مازن أحمد')}</p><div class="brand">${logo}<span>by Mohamed Asaker</span></div></footer>`;
+const set=(id,d)=>$('#'+id).style.transform=`rotate(${d}deg)`;
+const on=(id,fn)=>{const e=$('#'+id);(e.oninput=()=>$('#'+id+'o').textContent=fn(+e.value))()};
+on('sg',x=>{set('mg',x*2);return`I = ${x} µA`});
+const scale=(id,max)=>$('#'+id).closest('svg').querySelectorAll('.l').forEach((e,i)=>e.textContent=+(max*i/4).toFixed(2));
+on('sa',r=>{const I=1+90/r;set('ma',-60+120*2/I);scale('ma',I);return`Rs = ${r} Ω → range = ${I.toFixed(2)} mA (I = 2 mA)`});
+on('sv',r=>{const M=.001*(100+r);set('mv',-60+120/M);scale('mv',M);return`Rm = ${r} Ω → range = ${M.toFixed(2)} V (V = 1 V)`});
+on('so',r=>{const p=1000/(1000+r);set('mo',-60+120*p);return`Rx = ${r} Ω → I = ${(p*100).toFixed(0)}% Ig`});
+document.querySelectorAll('.q button').forEach((b,i)=>b.onclick=()=>{const q=b.parentNode;q.querySelectorAll('button').forEach(x=>x.className='');b.className=(i%2)==q.dataset.k?'ok':'no';b.textContent=b.textContent.replace(/ [✓✗]$/,'')+((i%2)==q.dataset.k?' ✓':' ✗')});
+route();
+document.querySelectorAll('.p').forEach(g=>{g.onclick=()=>{const d=g.closest('.dia');d.querySelectorAll('.p').forEach(x=>x.classList.remove('sel'));g.classList.add('sel');d.querySelector('p').textContent=g.dataset.d};g.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();g.onclick()}}});
+document.querySelectorAll('.f').forEach(b=>b.onclick=()=>{const d=b.nextElementSibling;d.innerHTML=vars(b.textContent);d.hidden=!d.hidden;b.setAttribute('aria-expanded',!d.hidden)});
+$('#lang').onclick=()=>{L^=1;try{localStorage.lang=L?'ar':'en'}catch(e){}draw()};
+}
+function route(){const h=location.hash.slice(1),page=document.getElementById(h)?.tagName=='SECTION'?h:'home';document.querySelectorAll('section').forEach(s=>s.hidden=s.id!=page);$('header').hidden=page!='home';document.querySelectorAll('nav a').forEach(a=>a.style.borderColor=a.hash=='#'+page?'var(--blue)':'');scrollTo({top:0,behavior:'instant'})}
+addEventListener('hashchange',route);
+draw();
+const intro=document.createElement('div');intro.id='intro';intro.innerHTML=logo+'<h2>Mohamed Asaker</h2><p></p>';document.body.append(intro);
+const bye=()=>{intro.classList.add('bye');setTimeout(()=>intro.remove(),700)};intro.onclick=bye;
+const words='Notes by Eng. Mazen Ahmed';let n=0;
+setTimeout(function type(){intro.querySelector('p').textContent=words.slice(0,++n);if(n<words.length)setTimeout(type,70);else setTimeout(bye,1300)},1400);
+let k=-1;setInterval(()=>{k=-k;const h=$('#hero');if(h)h.style.transform=`rotate(${k*30}deg)`},1400);
+addEventListener('scroll',()=>$('#top').classList.toggle('off',scrollY>40),{passive:true});
+</script></body></html>
